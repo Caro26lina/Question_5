@@ -1,15 +1,15 @@
 pipeline{
     agent any
     environment{
-        IMAGE_NAME = "APP"
+        IMAGE_NAME = "appp"
         DOCKER_HUB_USER = "caro"
     }
     stages{
         // stage1: clone the code from git 
         stage('Clone'){
             steps{
-                git branch : 'main',
-                url : 'https://github.com/Caro26lina/Q5.git'
+                git branch: 'main',
+                url: 'https://github.com/Caro26lina/Q5.git'
             }
         }
         //  stage2: Build the image 
@@ -24,8 +24,8 @@ pipeline{
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-creds',
                     usernameVariable: 'DOCKER_USER',
-                    passwordVariable: 'DOCKER_PASS']
-                )){
+                    passwordVariable: 'DOCKER_PASS'
+                )]){
                     sh '''
                         echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin
                         docker push $DOCKER_HUB_USER/$IMAGE_NAME:latest 
