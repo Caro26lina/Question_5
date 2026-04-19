@@ -8,8 +8,7 @@ pipeline{
         // stage1: clone the code from git 
         stage('Clone'){
             steps{
-                git branch: 'main',
-                url: 'https://github.com/Caro26lina/Q5.git'
+                git branch: 'main', url: 'https://github.com/Caro26lina/Q5.git'
             }
         }
         //  stage2: Build the image 
@@ -36,7 +35,7 @@ pipeline{
         }
         stage('Deploy'){
             steps{
-                sh 'docker run -p 5000:5000 $DOCKER_HUB_USER/$IMAGE_NAME:latest'
+                sh 'docker run -d -p 5000:5000 $DOCKER_HUB_USER/$IMAGE_NAME:latest'
             }
         }
     }
